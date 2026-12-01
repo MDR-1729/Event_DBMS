@@ -1,0 +1,6 @@
+{% extends "app/base.html" %}
+{% block title %}Ticket check-in{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">ORGANIZER TOOLS</span><h1>Ticket check-in</h1><p>Enter a booking reference to verify an attendee's ticket.</p></div></section>
+<section class="section-space"><div class="container form-container"><form method="post" class="form-card">{% csrf_token %}<label class="form-label" for="booking_code">Booking code</label><input class="form-control mb-3" id="booking_code" name="booking_code" placeholder="Paste the full reference or 8-character ticket code" required><button class="btn btn-brand">Find ticket</button><p class="form-text mt-3">Only the organizer of the event or an administrator can verify its tickets.</p></form></div></section>
+{% endblock %}

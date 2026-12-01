@@ -1,0 +1,31 @@
+{% extends "app/base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">YOUR ACCOUNT</span>
+    <h1>Edit your profile</h1>
+    <p>Keep your contact and attendee details up to date.</p>
+  </div>
+</section>
+<section class="section-space">
+  <div class="container form-container">
+    <form method="post" class="form-card profile-form">
+      {% csrf_token %}
+      <div class="profile-fields">
+        {% for field in form %}
+          <div class="profile-field{% if field.name == 'email' %} profile-field-wide{% endif %}">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button class="btn btn-brand" type="submit">Save changes</button>
+        <a class="btn btn-light" href="{% url 'dashboard' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

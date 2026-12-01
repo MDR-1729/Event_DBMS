@@ -1,0 +1,48 @@
+{% extends "app/base.html" %}
+{% block title %}Discover events{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-content">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT GREAT EXPERIENCE STARTS HERE</span>
+        <h1>Find your people.<br><span>Live the moment.</span></h1>
+        <p class="hero-copy">Discover inspiring conferences, live music, workshops and experiences happening around you.</p>
+        <form class="hero-search" action="{% url 'event_list' %}" method="get">
+          <span class="search-icon">⌕</span>
+          <input type="text" name="q" placeholder="Search events, cities or venues..." aria-label="Search events">
+          <button class="btn btn-brand" type="submit">Explore events</button>
+        </form>
+        <div class="hero-proof"><span class="proof-avatars">● ● ●</span> Find experiences that bring people together</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-art">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-ticket"><span class="ticket-kicker">YOUR NEXT EXPERIENCE</span><strong>Make<br>memories.</strong><span class="ticket-line"></span><small>DISCOVER · CONNECT · ENJOY</small></div>
+          <div class="floating-chip chip-top">✦ Live experiences</div><div class="floating-chip chip-bottom">↗ Book in minutes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-space">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Events worth showing up for</h2><p>Explore what's happening next.</p></div><a class="text-link" href="{% url 'event_list' %}">View all events <span>→</span></a></div>
+    <div class="row g-4">
+      {% for event in featured_events %}
+      <div class="col-md-6 col-lg-4">
+        <article class="event-card h-100">
+          <a class="event-image" href="{{ event.get_absolute_url }}" {% if event.image_url %}style="background-image:linear-gradient(180deg,transparent,#11182755),url('{{ event.image_url }}')"{% endif %}>
+            <span class="category-pill">{{ event.get_category_display }}</span><span class="image-date">{{ event.event_date|date:"M d" }}</span>
+          </a>
+          <div class="event-card-body"><div class="event-meta">{{ event.city }} <span>·</span> {{ event.start_time|time:"g:i A" }}</div><h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3><p>{{ event.description|truncatewords:18 }}</p><div class="event-card-foot"><strong>{% if event.ticket_price == 0 %}Free{% else %}₹{{ event.ticket_price }}{% endif %}</strong><a href="{{ event.get_absolute_url }}">View details →</a></div></div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="empty-state"><div class="empty-icon">✦</div><h3>Your next favourite event is waiting</h3><p>Events will appear here once an organizer publishes them.</p><a class="btn btn-brand" href="{% url 'event_list' %}">Browse events</a></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="host-cta"><div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4"><div><span class="eyebrow">BRING YOUR IDEA TO LIFE</span><h2>Have an event to share?</h2><p>Create an event page and start welcoming your audience.</p></div><a class="btn btn-light btn-lg" href="{% if user.is_authenticated %}{% url 'event_create' %}{% else %}{% url 'register' %}{% endif %}">Become an organizer <span>→</span></a></div></section>
+{% endblock %}

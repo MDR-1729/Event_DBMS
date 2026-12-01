@@ -1,0 +1,42 @@
+{% extends "app/base.html" %}
+{% block title %}Verify ticket{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">TICKET VERIFICATION</span><h1>Attendee details</h1></div></section>
+<section class="section-space verification-section">
+  <div class="container form-container">
+    <div class="form-card verification-card">
+      <div class="verification-card-header">
+        <span class="status-pill {% if booking.status != 'CONFIRMED' %}status-inactive{% elif booking.checked_in %}status-used{% else %}status-active{% endif %}">
+          {% if booking.status != "CONFIRMED" %}Cancelled booking{% elif booking.checked_in %}Already checked in{% else %}Valid booking{% endif %}
+        </span>
+        <span class="verification-reference">{{ booking.short_code }}</span>
+      </div>
+      <div class="verification-event">
+        <span class="eyebrow">EVENT</span>
+        <h2>{{ booking.event.title }}</h2>
+        <p>{{ booking.event.event_date|date:"d M Y" }} · {{ booking.event.venue }}</p>
+      </div>
+      <div class="verification-details">
+        <div class="verification-detail">
+          <span>Attendee</span>
+          <strong>{{ booking.attendee.get_full_name|default:booking.attendee.username }}</strong>
+        </div>
+        <div class="verification-detail">
+          <span>Tickets</span>
+          <strong>{{ booking.quantity }}</strong>
+        </div>
+        <div class="verification-detail">
+          <span>Booking status</span>
+          <strong>{{ booking.get_status_display }}</strong>
+        </div>
+      </div>
+      {% if not booking.checked_in and booking.status == "CONFIRMED" %}
+        <form method="post" class="verification-action">
+          {% csrf_token %}
+          <button class="btn btn-brand" type="submit">Confirm entry / Check in</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
